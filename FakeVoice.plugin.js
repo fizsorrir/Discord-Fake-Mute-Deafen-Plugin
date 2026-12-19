@@ -1,7 +1,7 @@
 /**
  * @name FakeVoice
  * @author btc
- * @description Fake mute/deafen com controle discreto ao lado do microfone.
+ * @description Fake mute/deafen with a discreet control next to your microphone.
  * @version 1.1.0
  * @source https://github.com/fizsorrir/Discord-Fake-Mute-Deafen-Plugin
  * @updateUrl https://raw.githubusercontent.com/fizsorrir/Discord-Fake-Mute-Deafen-Plugin/main/FakeVoice.plugin.js

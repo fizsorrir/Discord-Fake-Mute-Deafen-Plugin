@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $Host.UI.RawUI.WindowTitle = 'Discord Fake Mute/Deafen Plugin Injector'
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ScriptDir = if ($env:FV_INJECTOR_DIR) { $env:FV_INJECTOR_DIR.TrimEnd('\') } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $PluginsSource = @(Get-ChildItem -LiteralPath $ScriptDir -Filter '*.plugin.js' -File -ErrorAction SilentlyContinue | Sort-Object Name)
 
 function Write-Banner {

@@ -1,39 +1,39 @@
 # Discord-Fake-Mute-Deafen-Plugin
 
-Plugin de BetterDiscord para simular estado de mute/deafen no Discord (fake mute / fake deafen), com um botão discreto ao lado do controle de microfone.
+A BetterDiscord plugin that simulates mute/deafen state in Discord (fake mute / fake deafen), with a discreet button next to the microphone control.
 
-## O que faz
+## What it does
 
-- Adiciona um ícone pequeno perto do botão de microfone.
-- Abre um painel compacto ao clicar no ícone.
-- Permite alternar:
-  - **Fake Mute**: mostra seu microfone como mutado.
-  - **Fake Deafen**: mostra você como ensurdecido (e também mutado).
-- Interface azul, limpa e discreta.
-- Crédito no painel: `btc`.
+- Adds a small icon next to the microphone button.
+- Opens a compact panel when you click the icon.
+- Lets you toggle:
+  - **Fake Mute**: shows your microphone as muted.
+  - **Fake Deafen**: shows you as deafened (and also muted).
+- Clean blue UI.
+- Panel credit: `btc`.
 
-## Instalação (BetterDiscord)
+## Installation (BetterDiscord)
 
-1. Baixe o arquivo [`FakeVoice.plugin.js`](./FakeVoice.plugin.js).
-2. No Discord, abra **Configurações do Usuário**.
-3. Vá em **Plugins** (BetterDiscord).
-4. Clique em **Open Plugins Folder**.
-5. Coloque o arquivo `FakeVoice.plugin.js` dentro dessa pasta.
-6. Ative o plugin na lista.
+1. Download the [`FakeVoice.plugin.js`](./FakeVoice.plugin.js) file.
+2. In Discord, open **User Settings**.
+3. Go to **Plugins** (BetterDiscord).
+4. Click **Open Plugins Folder**.
+5. Place the `FakeVoice.plugin.js` file in that folder.
+6. Enable the plugin in the list.
 
-## Uso
+## Usage
 
-1. Entre em um canal de voz.
-2. Clique no ícone do Fake Voice ao lado do microfone.
-3. Ative **Fake Mute** ou **Fake Deafen**.
-4. Se o status pedir sincronização, mute/desmute uma vez no Discord.
+1. Join a voice channel.
+2. Click the Fake Voice icon next to the microphone.
+3. Enable **Fake Mute** or **Fake Deafen**.
+4. If the status asks for sync, mute/unmute once in Discord.
 
-## Observações
+## Notes
 
-- O plugin intercepta o payload de voz enviado pelo cliente para aplicar os flags de estado.
-- Se o Discord atualizar internals, pode ser necessário ajustar o plugin.
-- Use por sua conta e risco.
+- The plugin intercepts the voice state payload sent by the client to apply the state flags.
+- If Discord updates its internals, the plugin may need adjustments.
+- Use at your own risk.
 
-## Créditos
+## Credits
 
 - `btc`

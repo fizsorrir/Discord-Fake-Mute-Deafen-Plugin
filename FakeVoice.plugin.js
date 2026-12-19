@@ -815,9 +815,9 @@ module.exports = class FakeVoice {
     }
 
     _getLauncherIconMarkup() {
-        // Ghost icon sized to match Discord mic/deafen icons
+        // Ghost icon (same 20x20 size as Discord mic/deafen icons, tight viewBox for visual match)
         return `
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" style="display:block;pointer-events:none;">
+            <svg viewBox="2.2 1.2 19.6 20.6" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" style="display:block;pointer-events:none;">
                 <path d="M12 1.8C7.36 1.8 3.6 5.56 3.6 10.2v10.05c0 .88.99 1.39 1.72.91l1.83-1.22c.29-.19.66-.16.91.09l1.26 1.18c.37.34.94.34 1.31 0L12 19.9l1.37 1.31c.37.34.94.34 1.31 0l1.26-1.18c.25-.25.62-.28.91-.09l1.83 1.22c.73.48 1.72-.03 1.72-.91V10.2c0-4.64-3.76-8.4-8.4-8.4Zm-2.55 7.05a1.65 1.65 0 1 1 0 3.3 1.65 1.65 0 0 1 0-3.3Zm5.1 0a1.65 1.65 0 1 1 0 3.3 1.65 1.65 0 0 1 0-3.3Z"/>
             </svg>
             <span class="fv-launcher-dot"></span>

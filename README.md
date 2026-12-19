@@ -12,9 +12,9 @@ A BetterDiscord plugin that simulates mute/deafen state in Discord (fake mute / 
 - Clean blue UI.
 - Panel credit: `btc`.
 
-## Injector (CMD)
+## Quick Install (Automatic Injector)
 
-This repo includes a simple injector to install the plugin into BetterDiscord.
+This repo includes a Windows CMD injector that can set everything up automatically.
 
 ### Files
 
@@ -24,16 +24,18 @@ This repo includes a simple injector to install the plugin into BetterDiscord.
 
 ### How to use
 
-1. Download this repo (or the plugin + injector files) and keep them in the same folder.
+1. Download this repo (or keep these files in the same folder).
 2. Double-click `inject.cmd`.
 3. Choose a target:
-   - Discord Stable
-   - Discord Canary
-   - Discord PTB
-   - Discord Development
-   - Discord Portable / Custom path
-   - All detected Discord installs
-4. Restart Discord and enable the plugin in BetterDiscord.
+   - **Discord Stable**
+   - **Discord Canary**
+   - **Discord PTB**
+   - **Discord Development**
+   - **Discord Portable / Custom path**
+   - **All detected Discord installs**
+   - **Install missing Discord build + auto-setup + install plugins**
+4. If the selected Discord build is missing, the injector can download and launch the official Discord installer automatically.
+5. The injector will auto-setup BetterDiscord (if needed), copy the plugin(s), and tell you when to restart Discord.
 
 The injector copies every `*.plugin.js` file from its folder into `%APPDATA%\BetterDiscord\plugins`, so you can reuse it for future plugins too.
 
@@ -55,13 +57,13 @@ The injector copies every `*.plugin.js` file from its folder into `%APPDATA%\Bet
 
 ## Notes
 
-- Requires BetterDiscord installed on the target Discord build.
-- The injector installs plugin files; it does not patch Discord binaries.
-- The plugin is JavaScript (BetterDiscord plugin format) and works on current Discord desktop builds, including newer builds with Rust-based components, as long as BetterDiscord is supported.
+- Windows only (the injector is a `.cmd` / PowerShell script).
+- The injector can install missing Discord builds (Stable/Canary/PTB/Development) using official Discord installers.
+- The injector can auto-install/setup BetterDiscord (uses `bdcli` when possible, with a local fallback method).
+- BetterDiscord plugins are JavaScript-based. This setup works with current Discord desktop builds (including newer builds that include Rust-based components), as long as BetterDiscord supports that build.
 - If Discord updates its internals, the plugin may need adjustments.
 - Use at your own risk.
 
 ## Credits
 
 - `btc`
-

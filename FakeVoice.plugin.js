@@ -43,6 +43,10 @@ module.exports = class FakeVoice {
             this._observer.disconnect();
             this._observer = null;
         }
+        if (this._layoutObserver) {
+            this._layoutObserver.disconnect();
+            this._layoutObserver = null;
+        }
 
         if (this._handlers) {
             document.removeEventListener("mousemove", this._handlers.mousemove);
@@ -112,7 +116,7 @@ module.exports = class FakeVoice {
         const self = this;
         const trigger = () => {
             if (!window._discordSocket) {
-                self._updateStatus("Socket não encontrado", "error");
+                self._updateStatus("Socket nÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¾ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â£o encontrado", "error");
                 return;
             }
             if (!window._lastOp4Payload) {
@@ -190,7 +194,8 @@ module.exports = class FakeVoice {
                 --fv-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(88, 164, 255, 0.06), 0 10px 28px rgba(20, 60, 120, 0.22);
 
                 position: fixed;
-                width: 300px;
+                width: min(300px, calc(100vw - 16px));
+                max-width: calc(100vw - 16px);
                 background:
                     radial-gradient(120% 90% at 0% 0%, rgba(88, 164, 255, 0.12) 0%, rgba(88, 164, 255, 0) 55%),
                     linear-gradient(180deg, rgba(17, 23, 33, 0.98) 0%, var(--fv-bg) 100%);
@@ -223,10 +228,11 @@ module.exports = class FakeVoice {
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                gap: 12px;
+                gap: 10px;
                 padding: 14px 14px 12px 14px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.06);
                 cursor: grab;
+                min-width: 0;
             }
 
             #fv-header:active {
@@ -238,6 +244,7 @@ module.exports = class FakeVoice {
                 align-items: center;
                 gap: 10px;
                 min-width: 0;
+                flex: 1 1 auto;
             }
 
             .fv-logo {
@@ -278,14 +285,19 @@ module.exports = class FakeVoice {
             .fv-close-btn {
                 width: 28px;
                 height: 28px;
-                display: grid;
-                place-items: center;
+                min-width: 28px;
+                min-height: 28px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
                 border: 1px solid transparent;
                 border-radius: 9px;
                 background: transparent;
                 color: #aebbd0;
                 cursor: pointer;
                 padding: 0;
+                margin-left: auto;
+                flex: 0 0 auto;
                 transition: background 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease;
             }
 
@@ -310,6 +322,8 @@ module.exports = class FakeVoice {
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
+                max-height: min(70vh, 420px);
+                overflow: auto;
             }
 
             .fv-card {
@@ -467,14 +481,12 @@ module.exports = class FakeVoice {
             }
 
             #fv-launcher {
-                all: unset;
                 box-sizing: border-box;
                 cursor: pointer;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 position: relative;
-                flex: 0 0 auto;
                 padding: 0;
                 margin: 0;
                 border: 0;
@@ -482,27 +494,37 @@ module.exports = class FakeVoice {
                 line-height: 0;
                 -webkit-app-region: no-drag;
                 transition: color 140ms ease, background-color 140ms ease, transform 80ms ease;
+                font: inherit;
+                outline: none;
             }
 
             #fv-launcher.fv-inline {
-                width: 32px !important;
-                height: 32px !important;
-                min-width: 32px !important;
-                min-height: 32px !important;
-                max-width: 32px !important;
-                max-height: 32px !important;
+                width: var(--custom-channel-status-icon-size, 32px) !important;
+                height: var(--custom-channel-status-icon-size, 32px) !important;
+                min-width: 24px !important;
+                min-height: var(--custom-channel-status-icon-size, 32px) !important;
+                max-width: var(--custom-channel-status-icon-size, 32px) !important;
+                max-height: var(--custom-channel-status-icon-size, 32px) !important;
                 padding: 0 !important;
                 margin: 0 !important;
-                border-radius: 4px;
+                border-radius: var(--radius-sm, 4px);
                 color: var(--interactive-normal, #b5bac1);
                 background: transparent;
                 align-self: center;
-                display: flex !important;
+                display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
                 gap: 0 !important;
-                flex: 0 0 32px !important;
+                flex: 0 1 auto !important;
                 overflow: visible;
+            }
+
+            /* keep icon aligned when Discord wraps buttons / resizes the DM panel */
+            [class*='buttons__'] > #fv-launcher.fv-inline,
+            [class*='buttons_'] > #fv-launcher.fv-inline,
+            [class*='buttons'] > #fv-launcher.fv-inline {
+                margin: 0 !important;
+                flex: 0 1 auto !important;
             }
 
             #fv-launcher.fv-inline:hover {
@@ -557,18 +579,33 @@ module.exports = class FakeVoice {
             #fv-launcher svg {
                 width: 20px !important;
                 height: 20px !important;
-                min-width: 20px;
-                min-height: 20px;
+                min-width: 20px !important;
+                min-height: 20px !important;
                 display: block !important;
                 flex: 0 0 auto;
                 pointer-events: none;
                 margin: 0 !important;
             }
 
+            #fv-launcher.fv-inline.fv-compact {
+                width: 28px !important;
+                min-width: 28px !important;
+                max-width: 28px !important;
+                height: 28px !important;
+                min-height: 28px !important;
+                max-height: 28px !important;
+            }
+            #fv-launcher.fv-inline.fv-compact svg {
+                width: 20px !important;
+                height: 20px !important;
+                min-width: 20px !important;
+                min-height: 20px !important;
+            }
+
             .fv-launcher-dot {
                 position: absolute;
-                right: 4px;
-                bottom: 4px;
+                right: 2px;
+                bottom: 2px;
                 width: 6px;
                 height: 6px;
                 border-radius: 50%;
@@ -747,9 +784,47 @@ module.exports = class FakeVoice {
         document.addEventListener("mousedown", this._handlers.mousedown);
         document.addEventListener("keydown", this._handlers.keydown);
         window.addEventListener("resize", this._handlers.resize);
+
+        // keep panel anchored when the user-area buttons reflow (DM width changes / Discord relayout)
+        this._layoutObserver = new ResizeObserver(() => {
+            this._refreshLayoutObserverTarget();
+            if (this._panel && this._panel.style.display !== "none") this._positionPanel();
+            this._syncLauncherState();
+            // if the row reflowed and our button got misplaced, remount on next frame
+            if (!this._mountQueued) {
+                const launcher = document.getElementById("fv-launcher");
+                const anchorInfo = this._findMicAnchor();
+                const anchorEl = this._getAnchorElement(anchorInfo);
+                const misplaced = launcher && anchorEl && launcher.classList.contains('fv-inline') && (
+                    (anchorInfo?.place === 'before' ? launcher.nextElementSibling !== anchorEl : anchorEl.nextElementSibling !== launcher)
+                );
+                if (misplaced || (launcher && anchorEl && !launcher.classList.contains('fv-inline')) || (!launcher && anchorEl)) {
+                    this._mountQueued = true;
+                    requestAnimationFrame(() => { this._mountQueued = false; this._mountLauncher(); });
+                }
+            }
+        });
+        const buttons = this._getButtonsContainer();
+        if (buttons) {
+            this._layoutObserver.observe(buttons);
+            this._buttonsObserved = buttons;
+        }
+        const panels = document.querySelector('[class*="panels_"]') || document.querySelector('[class*="panels"]');
+        if (panels && panels !== buttons) this._layoutObserver.observe(panels);
+
     }
 
-            _ensureLauncherContent(launcher) {
+    _getLauncherIconMarkup() {
+        // Ghost icon sized to match Discord mic/deafen icons
+        return `
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" style="display:block;pointer-events:none;">
+                <path d="M12 1.8C7.36 1.8 3.6 5.56 3.6 10.2v10.05c0 .88.99 1.39 1.72.91l1.83-1.22c.29-.19.66-.16.91.09l1.26 1.18c.37.34.94.34 1.31 0L12 19.9l1.37 1.31c.37.34.94.34 1.31 0l1.26-1.18c.25-.25.62-.28.91-.09l1.83 1.22c.73.48 1.72-.03 1.72-.91V10.2c0-4.64-3.76-8.4-8.4-8.4Zm-2.55 7.05a1.65 1.65 0 1 1 0 3.3 1.65 1.65 0 0 1 0-3.3Zm5.1 0a1.65 1.65 0 1 1 0 3.3 1.65 1.65 0 0 1 0-3.3Z"/>
+            </svg>
+            <span class="fv-launcher-dot"></span>
+        `;
+    }
+
+    _ensureLauncherContent(launcher) {
         if (!launcher) return;
         if (!launcher.querySelector('svg') || !launcher.querySelector('.fv-launcher-dot')) {
             launcher.innerHTML = this._getLauncherIconMarkup();
@@ -761,7 +836,6 @@ module.exports = class FakeVoice {
         const keep = new Set(Array.from(launcher.classList).filter((cls) => cls.startsWith('fv-')));
         launcher.className = '';
         keep.forEach((cls) => launcher.classList.add(cls));
-
         Array.from(anchor.classList).forEach((cls) => {
             if (!cls.startsWith('fv-')) launcher.classList.add(cls);
         });
@@ -771,19 +845,36 @@ module.exports = class FakeVoice {
         if (!launcher) return;
         launcher.classList.toggle('fv-inline', !!inline);
         launcher.classList.toggle('fv-floating', !inline);
+        this._syncLauncherCompact(launcher);
+    }
+
+    _syncLauncherCompact(launcher) {
+        if (!launcher || !launcher.classList.contains('fv-inline')) {
+            launcher?.classList?.remove?.('fv-compact');
+            return;
+        }
+        const container = launcher.closest('[class*="buttons__"]') || launcher.closest('[class*="buttons_"]') || launcher.closest('[class*="buttons"]') || launcher.parentElement;
+        if (!container) {
+            launcher.classList.remove('fv-compact');
+            return;
+        }
+        const visibleButtons = Array.from(container.querySelectorAll('button, [role="button"]')).filter((el) => {
+            const rect = el.getBoundingClientRect?.();
+            return !!rect && rect.width > 0 && rect.height > 0;
+        });
+        // when the DM panel is narrow there are many buttons packed together; shrink a bit so nothing clips
+        const tight = visibleButtons.length >= 5 || container.getBoundingClientRect().width < 210;
+        launcher.classList.toggle('fv-compact', tight);
     }
 
     _findMicAnchor() {
         const selectors = [
             'button[aria-label="Mute"]',
             'button[aria-label="Unmute"]',
+            'button[aria-label="Desativar microfone"]',
+            'button[aria-label="Ativar microfone"]',
             'button[aria-label*="Mute" i]',
             'button[aria-label*="Unmute" i]',
-            'button[aria-label*="Turn Off Microphone" i]',
-            'button[aria-label*="Turn On Microphone" i]',
-            'button[aria-label*="Desativar microfone" i]',
-            'button[aria-label*="Ativar microfone" i]',
-            'button[aria-label*="Silenciar" i]',
             'button[aria-label*="microfone" i]'
         ];
 
@@ -791,45 +882,61 @@ module.exports = class FakeVoice {
             const btn = document.querySelector(selector);
             if (!btn) continue;
 
-            const bySection = btn.closest('section[aria-label="User area"]') || btn.closest('[class*="panels"]');
-            const container = btn.closest('[class*="buttons"]') || btn.parentElement;
-            if (container) {
-                const settings = container.querySelector('button[aria-label*="User Settings" i], button[aria-label*="Configura" i]');
-                if (settings) {
-                    return {
-                        anchor: settings,
-                        container,
-                        place: 'before'
-                    };
-                }
-                return {
-                    anchor: btn,
-                    container,
-                    place: 'after'
-                };
-            }
+            const container = btn.closest('[class*="buttons__"]')
+                || btn.closest('[class*="buttons_"]')
+                || btn.closest('[class*="buttons"]')
+                || btn.parentElement;
 
-            if (bySection) {
-                const buttons = bySection.querySelector('[class*="buttons"]');
-                if (buttons) {
-                    const settings = buttons.querySelector('button[aria-label*="User Settings" i], button[aria-label*="Configura" i]');
-                    if (settings) return { anchor: settings, container: buttons, place: 'before' };
-                    return { anchor: btn, container: buttons, place: 'after' };
-                }
+            const settings = container
+                ? (container.querySelector('button[aria-label*="User Settings" i]')
+                    || container.querySelector('button[aria-label*="Configura" i]')
+                    || container.querySelector('button[aria-label*="Settings" i]'))
+                : null;
+
+            if (settings && settings.parentElement === btn.parentElement) {
+                return { anchor: settings, container, place: 'before' };
             }
+            return { anchor: btn, container, place: 'after' };
         }
 
-        const settingsBtn = document.querySelector('button[aria-label*="User Settings" i], button[aria-label*="Configura" i]');
-        if (settingsBtn && settingsBtn.parentElement) {
-            return { anchor: settingsBtn, container: settingsBtn.parentElement, place: 'before' };
+        // fallback: settings gear in the account area
+        const settingsBtn = document.querySelector('[class*="panels"] button[aria-label*="User Settings" i], [class*="panels"] button[aria-label*="Configura" i], [class*="panels"] button[aria-label*="Settings" i]');
+        if (settingsBtn) {
+            const container = settingsBtn.closest('[class*="buttons__"]') || settingsBtn.closest('[class*="buttons_"]') || settingsBtn.closest('[class*="buttons"]') || settingsBtn.parentElement;
+            return { anchor: settingsBtn, container, place: 'before' };
         }
 
         return null;
     }
 
-                _getLauncherIconMarkup() {
-        return '\n            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="display:block;flex:0 0 auto;pointer-events:none;">\n                <path d="M12 3.25C10.2051 3.25 8.75 4.70507 8.75 6.5V11C8.75 12.7949 10.2051 14.25 12 14.25C13.7949 14.25 15.25 12.7949 15.25 11V6.5C15.25 4.70507 13.7949 3.25 12 3.25Z" stroke="currentColor" stroke-width="1.6"/>\n                <path d="M6.75 10.5V11C6.75 13.8995 9.10051 16.25 12 16.25C14.8995 16.25 17.25 13.8995 17.25 11V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>\n                <path d="M12 16.25V19.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>\n                <path d="M9.25 19.25H14.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>\n            </svg>\n            <span class="fv-launcher-dot"></span>\n        ';
+    _getAnchorElement(anchorInfo) {
+        if (!anchorInfo) return null;
+        if (anchorInfo instanceof Element) return anchorInfo;
+        return anchorInfo.anchor || null;
     }
+
+    _getButtonsContainer() {
+        const anchorInfo = this._findMicAnchor();
+        const anchorEl = this._getAnchorElement(anchorInfo);
+        return anchorEl?.closest?.('[class*="buttons__"]')
+            || anchorEl?.closest?.('[class*="buttons_"]')
+            || anchorEl?.closest?.('[class*="buttons"]')
+            || anchorEl?.parentElement
+            || document.querySelector('[class*="panels"] [class*="buttons__"]')
+            || document.querySelector('[class*="panels"] [class*="buttons_"]')
+            || document.querySelector('[class*="panels"] [class*="buttons"]')
+            || null;
+    }
+
+    _refreshLayoutObserverTarget() {
+        if (!this._layoutObserver) return;
+        const buttons = this._getButtonsContainer();
+        if (buttons && buttons !== this._buttonsObserved) {
+            try { this._layoutObserver.observe(buttons); } catch {}
+            this._buttonsObserved = buttons;
+        }
+    }
+
     _buildLauncher() {
         const launcher = document.createElement("button");
         launcher.id = "fv-launcher";
@@ -850,28 +957,25 @@ module.exports = class FakeVoice {
 
     _mountLauncher() {
         const anchorInfo = this._findMicAnchor();
+        const anchorEl = this._getAnchorElement(anchorInfo);
         const existing = document.getElementById("fv-launcher");
 
         if (existing) {
+            const shouldInline = !!anchorEl;
             const isInline = existing.classList.contains("fv-inline");
-            const shouldInline = !!anchorInfo;
             if ((shouldInline && !isInline) || (!shouldInline && isInline)) {
                 existing.remove();
             } else {
                 this._launcher = existing;
                 this._ensureLauncherContent(existing);
                 this._applyLauncherClasses(existing, shouldInline);
-                if (shouldInline && anchorInfo && anchorInfo.anchor && anchorInfo.anchor.parentElement) {
-                    this._copyDiscordButtonClasses(existing, anchorInfo.anchor);
-                    const targetAnchor = anchorInfo.anchor;
-                    if (anchorInfo.place === "before") {
-                        if (existing.nextElementSibling !== targetAnchor) {
-                            targetAnchor.insertAdjacentElement("beforebegin", existing);
-                        }
-                    } else if (anchorInfo.place === "after") {
-                        if (targetAnchor.nextElementSibling !== existing) {
-                            targetAnchor.insertAdjacentElement("afterend", existing);
-                        }
+                if (shouldInline && anchorEl && anchorEl.parentElement) {
+                    this._copyDiscordButtonClasses(existing, anchorEl);
+                    const place = anchorInfo?.place || 'after';
+                    if (place === 'before') {
+                        if (existing.nextElementSibling !== anchorEl) anchorEl.insertAdjacentElement('beforebegin', existing);
+                    } else {
+                        if (anchorEl.nextElementSibling !== existing) anchorEl.insertAdjacentElement('afterend', existing);
                     }
                 }
                 if (!existing._fvBound) {
@@ -889,14 +993,12 @@ module.exports = class FakeVoice {
 
         const launcher = this._buildLauncher();
 
-        if (anchorInfo && anchorInfo.anchor && anchorInfo.anchor.parentElement) {
+        if (anchorEl && anchorEl.parentElement) {
             this._applyLauncherClasses(launcher, true);
-            this._copyDiscordButtonClasses(launcher, anchorInfo.anchor);
-            if (anchorInfo.place === "before") {
-                anchorInfo.anchor.insertAdjacentElement("beforebegin", launcher);
-            } else {
-                anchorInfo.anchor.insertAdjacentElement("afterend", launcher);
-            }
+            this._copyDiscordButtonClasses(launcher, anchorEl);
+            const place = anchorInfo?.place || 'after';
+            if (place === 'before') anchorEl.insertAdjacentElement('beforebegin', launcher);
+            else anchorEl.insertAdjacentElement('afterend', launcher);
         } else {
             this._applyLauncherClasses(launcher, false);
             document.body.appendChild(launcher);
@@ -908,13 +1010,37 @@ module.exports = class FakeVoice {
 
     _observeLauncher() {
         this._observer = new MutationObserver(() => {
-            if (this._mountQueued) return;
+            if (this._mountQueued || this._syncingLauncher) return;
 
             const launcher = document.getElementById("fv-launcher");
-            const anchor = this._findMicAnchor();
+            const anchorInfo = this._findMicAnchor();
+            const anchorEl = this._getAnchorElement(anchorInfo);
 
-            if (launcher && anchor && launcher.classList.contains("fv-inline")) return;
-            if (launcher && !anchor && launcher.classList.contains("fv-floating")) return;
+            const inlineOk = launcher && anchorEl && launcher.classList.contains("fv-inline") && launcher.isConnected;
+            const floatingOk = launcher && !anchorEl && launcher.classList.contains("fv-floating") && launcher.isConnected;
+
+            // if inline but attached to wrong container/order when layout changes, remount
+            let misplaced = false;
+            if (inlineOk && anchorEl && anchorEl.parentElement) {
+                const place = anchorInfo?.place || 'after';
+                misplaced = place === 'before'
+                    ? launcher.nextElementSibling !== anchorEl
+                    : anchorEl.nextElementSibling !== launcher;
+            }
+
+            if ((inlineOk && !misplaced) || floatingOk) {
+                // keep classes/size in sync without causing mutation loops
+                if (inlineOk) {
+                    this._syncingLauncher = true;
+                    try {
+                        this._copyDiscordButtonClasses(launcher, anchorEl);
+                        this._syncLauncherCompact(launcher);
+                    } finally {
+                        this._syncingLauncher = false;
+                    }
+                }
+                return;
+            }
 
             this._mountQueued = true;
             requestAnimationFrame(() => {
@@ -926,7 +1052,7 @@ module.exports = class FakeVoice {
         this._observer.observe(document.body, { childList: true, subtree: true });
     }
 
-        _syncLauncherState() {
+    _syncLauncherState() {
         const launcher = this._launcher || document.getElementById("fv-launcher");
         if (!launcher) return;
 
@@ -937,6 +1063,7 @@ module.exports = class FakeVoice {
         launcher.classList.toggle("fv-open", open);
         launcher.setAttribute("aria-pressed", open ? "true" : "false");
         launcher.title = active ? "Fake Voice (ativo)" : "Fake Voice";
+        this._syncLauncherCompact(launcher);
     }
 
     _positionPanel() {

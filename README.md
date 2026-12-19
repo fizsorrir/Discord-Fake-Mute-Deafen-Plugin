@@ -12,7 +12,32 @@ A BetterDiscord plugin that simulates mute/deafen state in Discord (fake mute / 
 - Clean blue UI.
 - Panel credit: `btc`.
 
-## Installation (BetterDiscord)
+## Injector (CMD)
+
+This repo includes a simple injector to install the plugin into BetterDiscord.
+
+### Files
+
+- `inject.cmd` - launcher (double-click this)
+- `inject.ps1` - injector logic
+- `FakeVoice.plugin.js` - the plugin
+
+### How to use
+
+1. Download this repo (or the plugin + injector files) and keep them in the same folder.
+2. Double-click `inject.cmd`.
+3. Choose a target:
+   - Discord Stable
+   - Discord Canary
+   - Discord PTB
+   - Discord Development
+   - Discord Portable / Custom path
+   - All detected Discord installs
+4. Restart Discord and enable the plugin in BetterDiscord.
+
+The injector copies every `*.plugin.js` file from its folder into `%APPDATA%\BetterDiscord\plugins`, so you can reuse it for future plugins too.
+
+## Manual Installation (BetterDiscord)
 
 1. Download the [`FakeVoice.plugin.js`](./FakeVoice.plugin.js) file.
 2. In Discord, open **User Settings**.
@@ -30,10 +55,13 @@ A BetterDiscord plugin that simulates mute/deafen state in Discord (fake mute / 
 
 ## Notes
 
-- The plugin intercepts the voice state payload sent by the client to apply the state flags.
+- Requires BetterDiscord installed on the target Discord build.
+- The injector installs plugin files; it does not patch Discord binaries.
+- The plugin is JavaScript (BetterDiscord plugin format) and works on current Discord desktop builds, including newer builds with Rust-based components, as long as BetterDiscord is supported.
 - If Discord updates its internals, the plugin may need adjustments.
 - Use at your own risk.
 
 ## Credits
 
 - `btc`
+
